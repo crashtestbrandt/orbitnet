@@ -1,0 +1,44 @@
+# Opts this repository in to donated work from clank@home.
+# Format: https://github.com/crashtestbrandt/clankathome/blob/main/docs/manifest.md
+# Delete this file to opt out.
+schema = 1
+
+[project]
+summary = "Rollback netcode for Godot 4, in Rust"
+contact = "@crashtestbrandt"
+
+[policy]
+max_open_prs = 1
+claim_ttl_hours = 24
+max_attempts = 2
+
+[agent]
+instructions = """
+CONTRIBUTING.md is the authority on this repository; read it first and follow it. CLAUDE.md adds the writing rules.
+The Rust workspace is under native/. The two addons/ directories at the root are the canonical addon source; never
+edit a synced copy. One change per pull request. Keep changes minimal.
+The checks below need no Godot. If a Godot 4.4 binary is on PATH, also run the unit suites the change touches and
+say which ones ran; if it is not, say that the Godot suites were left to CI.
+Pull request titles follow `<type>(<area>) <plain description>`, where type is one of feat, fix, perf, refactor,
+docs, test, build, chore, and area is the part of the addon the change lands in. The title is quoted in release notes.
+Write the pull request description as short bullets, stating what the change is for.
+"""
+check = [
+  "tools/sync-addons.sh --check-tracked",
+  "tools/net-check.sh",
+  "tools/version-parity.sh check",
+  "cd native && cargo fmt --all --check",
+  "cd native && cargo clippy --workspace --all-targets -- -D warnings",
+  "cd native && cargo test --workspace",
+]
+network = ["crates.io", "static.crates.io", "index.crates.io"]
+
+[paths]
+deny = ["LICENSE*", "THIRD_PARTY.md", "CHANGELOG.md", ".github/**", "addons/**/bin/**", "flake.lock"]
+
+[work.fix]
+max_diff_lines = 300
+
+[work.triage]
+
+[work.review]
